@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulator Pupuk</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6') no-repeat center center;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Nama kanan atas */
+.nama {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    backdrop-filter: blur(8px);
+    background: rgba(255,255,255,0.4);
+    padding: 10px 18px;
+    border-radius: 15px;
+    font-weight: bold;
+    color: black;
+    border: 1px solid rgba(255,255,255,0.6);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    text-align: right;
+}
+
+/* Container */
+.container {
+    position: relative;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 40px;
+    border-radius: 20px;
+    width: 380px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+button:hover {
+    background: darkgreen;
+}
+
+.hasil {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Tanaman */
+.tanaman {
+    position: absolute;
+    width: 80px;
+    animation: goyang 3s infinite ease-in-out;
+}
+
+/* Hover */
+.tanaman:hover {
+    transform: scale(1.2) rotate(5deg);
+}
+
+/* Posisi tanaman */
+.padi { top: -40px; left: -40px; }
+.jagung { top: -40px; right: -40px; }
+.kedelai { bottom: -40px; left: 50%; margin-left: -40px; }
+
+.kiri-bawah { bottom: -50px; left: -50px; }
+.kanan-bawah { bottom: -50px; right: -50px; }
+.tengah-atas { top: -60px; left: 50%; margin-left: -40px; }
+
+/* Animasi */
+@keyframes goyang {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(3deg); }
+    100% { transform: rotate(0deg); }
+}
+</style>
+
+</head>
+<body>
+
+<div class="nama">
+    FADHYALAH ULFA<br>
+    NIM: 24243002
+</div>
+
+<div class="container">
+
+    <!-- Tanaman -->
+    <img src="https://cdn-icons-png.flaticon.com/512/2909/2909766.png" class="tanaman padi">
+    <img src="https://cdn-icons-png.flaticon.com/512/2909/2909771.png" class="tanaman jagung">
+    <img src="https://cdn-icons-png.flaticon.com/512/2909/2909780.png" class="tanaman kedelai">
+
+    <img src="https://cdn-icons-png.flaticon.com/512/2909/2909766.png" class="tanaman kiri-bawah">
+    <img src="https://cdn-icons-png.flaticon.com/512/2909/2909771.png" class="tanaman kanan-bawah">
+    <img src="https://cdn-icons-png.flaticon.com/512/2909/2909780.png" class="tanaman tengah-atas">
+
+    <h2>Kalkulator Pupuk 🌾</h2>
+
+    <input type="number" id="luas" placeholder="Masukkan luas lahan (ha)">
+
+    <select id="tanaman">
+        <option value="">-- Pilih Tanaman --</option>
+        <option value="padi">Padi</option>
+        <option value="jagung">Jagung</option>
+        <option value="kedelai">Kedelai</option>
+    </select>
+
+    <button onclick="hitung()">Hitung</button>
+
+    <div class="hasil" id="output"></div>
+</div>
+
+<script>
+// Nama: FADHYALAH ULFA
+// NIM: 24243002
+
+function hitung() {
+    let luasLahan = parseFloat(document.getElementById("luas").value);
+    let jenisTanaman = document.getElementById("tanaman").value;
+
+    let kebutuhanPerHektar;
+    let totalPupuk;
+    let output = document.getElementById("output");
+
+    if (jenisTanaman === "padi") {
+        kebutuhanPerHektar = 50;
+    } else if (jenisTanaman === "jagung") {
+        kebutuhanPerHektar = 40;
+    } else if (jenisTanaman === "kedelai") {
+        kebutuhanPerHektar = 30;
+    } else {
+        output.innerHTML = "Jenis tanaman tidak dikenali!";
+        return;
+    }
+
+    totalPupuk = luasLahan * kebutuhanPerHektar;
+
+    let kategori = "";
+
+    if (totalPupuk > 100) {
+        kategori = "Kebutuhan pupuk Anda tinggi, pastikan stok cukup.";
+    } else if (totalPupuk >= 50 && totalPupuk <= 100) {
+        kategori = "Kebutuhan pupuk Anda sedang.";
+    } else {
+        kategori = "Kebutuhan pupuk Anda rendah.";
+    }
+
+    output.innerHTML = 
+        "Total kebutuhan pupuk: " + totalPupuk + " kg<br>" + kategori;
+}
+</script>
+
+</body>
+</html>
